@@ -4,7 +4,8 @@ import { z } from "zod";
 dotenv.config();
 
 const envSchema = z.object({
-    PORT: z.string().min(4)
+    PORT: z.string().min(4),
+    DB_URL: z.string().url()
 });
 
 const env = envSchema.parse(process.env);
