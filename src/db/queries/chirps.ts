@@ -25,3 +25,11 @@ export async function getChrips() {
         .orderBy(asc(chirps.createdAt))
     return result;
 }
+
+export async function getChrip(id: string) {
+    const [result] = await db
+        .select()
+        .from(chirps)
+        .where(eq(chirps.id, id));
+    return result;
+}

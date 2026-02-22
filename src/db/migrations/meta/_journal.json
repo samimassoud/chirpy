@@ -5,22 +5,8 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1771760630830,
-      "tag": "0000_smart_gateway",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1771766726625,
-      "tag": "0001_thankful_spacker_dave",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1771767334848,
-      "tag": "0002_nervous_forgotten_one",
+      "when": 1771778852684,
+      "tag": "0000_fancy_may_parker",
       "breakpoints": true
     }
   ]

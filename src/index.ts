@@ -9,7 +9,8 @@ import { chirpValidateHandler } from "./handlers/chirpValidateHandler.js";
 import { errorHandler } from "./middleware/errorHandling.js";
 import { userCreationHandler } from "./handlers/userCreationHandler.js";
 import { chirpCreationHandler } from "./handlers/chirpCreationHandler.js";
-import { getChripsHandler } from "./handlers/getChirpsHandler.js";
+import { getChripHandler, getChripsHandler } from "./handlers/getChirpsHandler.js";
+import { userLoginHandler } from "./handlers/loginHandler.js";
 
 const app = express();
 const PORT = env.PORT;
@@ -19,12 +20,14 @@ app.use(express.json());
 
 app.get("/api/healthz", readinessHandler);
 app.get("/admin/metrics", requestsCountHandler);
-app.get("/api/chirps", getChripsHandler)
+app.get("/api/chirps", getChripsHandler);
+app.get("/api/chirps/:chirpId", getChripHandler)
 
 app.post("/admin/reset", resetReqCountHandler);
 app.post("/api/validate_chirp", chirpValidateHandler)
 app.post("/api/users", userCreationHandler);
 app.post("/api/chirps", chirpCreationHandler);
+app.post("/api/login", userLoginHandler)
 app.use(errorHandler);
 
 app.listen(PORT, () => {
