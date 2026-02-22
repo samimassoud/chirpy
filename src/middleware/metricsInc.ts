@@ -5,6 +5,6 @@ export function middlewareMetricInc(
     res: Response,
     next: NextFunction
 ) {
-    config.fileserverHits++;
+    config.api.fileserverHits++;
     next();
 }

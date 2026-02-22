@@ -5,7 +5,8 @@ dotenv.config();
 
 const envSchema = z.object({
     PORT: z.string().min(4),
-    DB_URL: z.string().url()
+    DB_URL: z.string().url(),
+    PLATFORM: z.string()
 });
 
 const env = envSchema.parse(process.env);

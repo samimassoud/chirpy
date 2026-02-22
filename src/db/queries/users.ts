@@ -1,5 +1,6 @@
 import { db } from "../index.js";
 import { User, users } from "../schema.js";
+import { eq } from "drizzle-orm";
 
 export async function createUser(user: User) {
     const [result] = await db
@@ -7,5 +8,11 @@ export async function createUser(user: User) {
         .values(user)
         .onConflictDoNothing()
         .returning();
+    return result;
+}
+
+export async function deleteUsers() {
+    const [result] = await db
+        .delete(users)
     return result;
 }

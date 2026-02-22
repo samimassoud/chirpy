@@ -1,11 +1,36 @@
-import env from "./env";
+import env from "./env.js";
+import type { MigrationConfig } from "drizzle-orm/migrator";
+
+const migrationConfig: MigrationConfig = {
+    migrationsFolder: "src/db/migrations",
+};
 
 export type APIConfig = {
     fileserverHits: number;
-    dbURL: string;
+    platform: string;
+
 }
 
-export const config: APIConfig = {
-    fileserverHits: 0,
-    dbURL: env.DB_URL
+export type DBConfig = {
+    dbURL: string;
+    migrationConfig: MigrationConfig;
+}
+
+export type Config = {
+    api: APIConfig;
+    db: DBConfig
+}
+
+export const config: Config = {
+    api: {
+        fileserverHits: 0,
+        platform: env.PLATFORM
+    },
+    db: {
+        dbURL: env.DB_URL,
+        migrationConfig: migrationConfig
+    }
 };
+
+
+
