@@ -8,6 +8,7 @@ const migrationConfig: MigrationConfig = {
 export type APIConfig = {
     fileserverHits: number;
     platform: string;
+    secret: string;
 
 }
 
@@ -24,7 +25,8 @@ export type Config = {
 export const config: Config = {
     api: {
         fileserverHits: 0,
-        platform: env.PLATFORM
+        platform: env.PLATFORM,
+        secret: env.SECRET,
     },
     db: {
         dbURL: env.DB_URL,
