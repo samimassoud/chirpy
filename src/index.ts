@@ -14,6 +14,8 @@ import { userLoginHandler } from "./handlers/loginHandler.js";
 import { refreshTokenHandler } from "./handlers/refreshTokenHandler.js";
 import { revokeRefreshTokenHandler } from "./handlers/revokeRefreshTokenHandler.js";
 import { updateUserHandler } from "./handlers/updateUserHandler.js";
+import { deleteChirpHandler } from "./handlers/deleteChirpHandler.js";
+import { chirpyRedHandler } from "./handlers/chirpyRedHandler.js";
 
 const app = express();
 const PORT = env.PORT;
@@ -33,8 +35,11 @@ app.post("/api/chirps", chirpCreationHandler);
 app.post("/api/login", userLoginHandler)
 app.post("/api/refresh", refreshTokenHandler)
 app.post("/api/revoke", revokeRefreshTokenHandler)
+app.post("/api/polka/webhooks", chirpyRedHandler)
 
 app.put("/api/users", updateUserHandler)
+
+app.delete("/api/chirps/:chirpId", deleteChirpHandler);
 
 app.use(errorHandler);
 

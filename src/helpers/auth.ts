@@ -73,3 +73,11 @@ export function getBearerToken(
 export function makeRefreshToken() {
     return crypto.randomBytes(32).toString('hex');
 }
+
+export function getAPIKey(
+    req: Request
+) {
+    const auth = req.get('Authorization');
+    if (!auth) throw new unauthorizedError("No Authorization header");
+    return auth.replace(/^ApiKey\s+/, "");
+}

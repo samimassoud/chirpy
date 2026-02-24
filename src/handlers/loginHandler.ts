@@ -41,7 +41,8 @@ export async function userLoginHandler(
             updatedAt: user.updatedAt,
             email: user.email,
             token: token,
-            refreshToken: refreshToken
+            refreshToken: refreshToken,
+            isChirpyRed: user.isChirpyRed
         });
     }
     catch (err) {

@@ -9,6 +9,7 @@ export type APIConfig = {
     fileserverHits: number;
     platform: string;
     secret: string;
+    polkaKey: string;
 
 }
 
@@ -27,6 +28,7 @@ export const config: Config = {
         fileserverHits: 0,
         platform: env.PLATFORM,
         secret: env.SECRET,
+        polkaKey: env.POLKA_KEY
     },
     db: {
         dbURL: env.DB_URL,

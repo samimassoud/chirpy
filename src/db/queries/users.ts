@@ -24,6 +24,13 @@ export async function getUser(email: string) {
         .where(eq(users.email, email))
     return result
 }
+export async function getUserByID(id: string) {
+    const [result] = await db
+        .select()
+        .from(users)
+        .where(eq(users.id, id))
+    return result
+}
 
 export async function updateUser(
     userId: string,
@@ -38,7 +45,26 @@ export async function updateUser(
             id: users.id,
             email: users.email,
             createdAt: users.createdAt,
-            updatedAt: users.updatedAt
+            updatedAt: users.updatedAt,
+            isChirpyRed: users.isChirpyRed
+        })
+    return result;
+
+}
+
+export async function setChirpyRed(
+    userId: string
+) {
+    const [result] = await db
+        .update(users)
+        .set({ isChirpyRed: true })
+        .where(eq(users.id, userId))
+        .returning({
+            id: users.id,
+            email: users.email,
+            createdAt: users.createdAt,
+            updatedAt: users.updatedAt,
+            isChirpyRed: users.isChirpyRed
         })
     return result;
 

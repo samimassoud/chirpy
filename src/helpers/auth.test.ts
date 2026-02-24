@@ -56,7 +56,7 @@ describe("getBearerToken", () => {
         } as Request;
 
         const token = getBearerToken(mockReq);
-        expect(token).toBe("Bearer some-token");
+        expect(token).toBe("some-token");
     });
 
     it("throws an error when Authorization header is missing", () => {
@@ -71,5 +71,56 @@ describe("getBearerToken", () => {
         } as Request;
 
         expect(() => getBearerToken(mockReq)).toThrow();
+    });
+});
+
+import { getAPIKey } from "./auth";
+describe("getAPIKey", () => {
+    it("returns the API key when Authorization header is present", () => {
+        const mockReq = {
+            headers: {
+                authorization: "ApiKey my-secret-key",
+            },
+            get: function (headerName: string) {
+                if (this.headers[headerName.toLowerCase()]) {
+                    return this.headers[headerName.toLowerCase()];
+                }
+                throw new Error("Header was not found!");
+            },
+        } as Request;
+
+        const apiKey = getAPIKey(mockReq);
+        expect(apiKey).toBe("my-secret-key");
+    });
+
+    it("throws an error when Authorization header is missing", () => {
+        const mockReq = {
+            headers: {},
+            get: function (headerName: string) {
+                if (this.headers[headerName.toLowerCase()]) {
+                    return this.headers[headerName.toLowerCase()];
+                }
+                throw new Error("Header was not found!");
+            },
+        } as Request;
+
+        expect(() => getAPIKey(mockReq)).toThrow("Header was not found!");
+    });
+
+    it("returns the raw header if it doesn’t start with ApiKey", () => {
+        const mockReq = {
+            headers: {
+                authorization: "SomethingElse abc123",
+            },
+            get: function (headerName: string) {
+                if (this.headers[headerName.toLowerCase()]) {
+                    return this.headers[headerName.toLowerCase()];
+                }
+                throw new Error("Header was not found!");
+            },
+        } as Request;
+
+        const apiKey = getAPIKey(mockReq);
+        expect(apiKey).toBe("SomethingElse abc123");
     });
 });

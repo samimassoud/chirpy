@@ -1,4 +1,4 @@
-import { pgTable, uuid, timestamp, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, uuid, boolean, timestamp, text, varchar } from "drizzle-orm/pg-core";
 import { ref } from "node:process";
 
 export const users = pgTable("users", {
@@ -17,7 +17,9 @@ export const users = pgTable("users", {
         .notNull(),
     hashedPassword: varchar("hashed_password")
         .notNull()
-        .default("unset")
+        .default("unset"),
+    isChirpyRed: boolean("is_chirpy_red")
+        .default(false)
 });
 
 export const chirps = pgTable("chirps", {
