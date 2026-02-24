@@ -8,6 +8,20 @@
       "when": 1771778852684,
       "tag": "0000_fancy_may_parker",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1771864178640,
+      "tag": "0001_shallow_harpoon",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1771867495044,
+      "tag": "0002_amusing_shinobi_shaw",
+      "breakpoints": true
     }
   ]
 }

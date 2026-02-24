@@ -2,7 +2,7 @@ import * as argon2 from "argon2";
 import { Request } from "express";
 import jwt, { JwtPayload } from "jsonwebtoken";
 import { unauthorizedError } from "../middleware/errors/errors.js";
-
+import * as crypto from "crypto";
 export async function hashPassword(
     password: string
 ): Promise<string> {
@@ -35,14 +35,13 @@ export async function verifyPassword(
 type Payload = Pick<JwtPayload, "iss" | "sub" | "iat" | "exp">;
 export function makeJWT(
     userID: string,
-    expiresIn: number,
     secret: string
 ): string {
     const payload: Payload = {
         iss: "chirpy",
         sub: userID,
         iat: Math.floor(Date.now() / 1000),
-        exp: expiresIn
+        exp: Math.floor(Date.now() / 1000) + (3600)
     }
     const token = jwt.sign(payload, secret)
     return token;
@@ -69,4 +68,8 @@ export function getBearerToken(
     if (!auth) throw new unauthorizedError("No Authorization header");
     return auth.replace(/^Bearer\s+/, "");
 
+}
+
+export function makeRefreshToken() {
+    return crypto.randomBytes(32).toString('hex');
 }

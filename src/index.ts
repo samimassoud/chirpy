@@ -11,6 +11,9 @@ import { userCreationHandler } from "./handlers/userCreationHandler.js";
 import { chirpCreationHandler } from "./handlers/chirpCreationHandler.js";
 import { getChripHandler, getChripsHandler } from "./handlers/getChirpsHandler.js";
 import { userLoginHandler } from "./handlers/loginHandler.js";
+import { refreshTokenHandler } from "./handlers/refreshTokenHandler.js";
+import { revokeRefreshTokenHandler } from "./handlers/revokeRefreshTokenHandler.js";
+import { updateUserHandler } from "./handlers/updateUserHandler.js";
 
 const app = express();
 const PORT = env.PORT;
@@ -28,6 +31,11 @@ app.post("/api/validate_chirp", chirpValidateHandler)
 app.post("/api/users", userCreationHandler);
 app.post("/api/chirps", chirpCreationHandler);
 app.post("/api/login", userLoginHandler)
+app.post("/api/refresh", refreshTokenHandler)
+app.post("/api/revoke", revokeRefreshTokenHandler)
+
+app.put("/api/users", updateUserHandler)
+
 app.use(errorHandler);
 
 app.listen(PORT, () => {
