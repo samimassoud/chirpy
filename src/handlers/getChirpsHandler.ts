@@ -1,17 +1,21 @@
 import { Request, Response } from "express";
-import { getChrips, getChrip, getChirpsByAuthor } from "../db/queries/chirps.js";
+import { getChrip, getChirpsByAuthor, getChirps } from "../db/queries/chirps.js";
 
 export async function getChripsHandler(
     req: Request,
     res: Response
 ) {
     const authorId = req.query.authorId as string | undefined;
+    const sort = req.query.sort as string | undefined;
     if (authorId) {
         const rows = await getChirpsByAuthor(authorId);
         return res.status(200).json(rows);
     }
-
-    const rows = await getChrips();
+    if (sort && sort === "desc") {
+        const rows = await getChirps("desc");
+        return res.status(200).json(rows);
+    }
+    const rows = await getChirps("asc");
     return res.status(200).json(rows);
 
 }
